@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Portfolio PPG — Dian Santosa Antaka Wibawa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --midnight: #0a0e1a;
+    --deep-purple: #1a0a2e;
+    --purple-mid: #2d1b69;
+    --cyan: #00d4ff;
+    --cyan-soft: #7be8ff;
+    --gold: #f5c842;
+    --gold-soft: #fde68a;
+    --white: #f0f4ff;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.12);
+    --text-dim: rgba(240,244,255,0.6);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--midnight);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor-dot {
+    width: 8px; height: 8px;
+    background: var(--cyan);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s;
+    box-shadow: 0 0 12px var(--cyan);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(0,212,255,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: all 0.18s ease;
+  }
+
+  /* ── AURORA BACKGROUND ── */
+  .aurora-bg {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+    background: var(--midnight);
+    overflow: hidden;
+  }
+  .aurora-bg::before {
+    content: '';
+    position: absolute;
+    width: 120vw; height: 120vh;
+    top: -20vh; left: -10vw;
+    background: radial-gradient(ellipse 80% 60% at 30% 20%, rgba(45,27,105,0.7) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 80% at 80% 60%, rgba(0,80,120,0.5) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 50% 90%, rgba(90,20,100,0.4) 0%, transparent 70%);
+    animation: aurora 18s ease-in-out infinite alternate;
+  }
+  .aurora-bg::after {
+    content: '';
+    position: absolute;
+    width: 100vw; height: 100vh;
+    top: 0; left: 0;
+    background: radial-gradient(ellipse 40% 40% at 70% 30%, rgba(0,212,255,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 30% 50% at 20% 70%, rgba(245,200,66,0.06) 0%, transparent 60%);
+    animation: aurora2 12s ease-in-out infinite alternate;
+  }
+  @keyframes aurora {
+    0% { transform: rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: rotate(8deg) scale(1.1); opacity: 0.8; }
+  }
+  @keyframes aurora2 {
+    0% { transform: scale(1) translateX(0); }
+    100% { transform: scale(1.15) translateX(-5vw); }
+  }
+
+  /* STAR FIELD */
+  .stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d,4s) ease-in-out infinite;
+    animation-delay: var(--delay,0s);
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: var(--op,0.7); transform: scale(1); }
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 2; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 20px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    backdrop-filter: blur(20px);
+    background: rgba(10,14,26,0.7);
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    padding: 14px 40px;
+    background: rgba(10,14,26,0.92);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a {
+    color: rgba(240,244,255,0.65);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.25s;
+    font-weight: 500;
+  }
+  .nav-links a:hover {
+    color: var(--cyan);
+    background: rgba(0,212,255,0.08);
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--white); transition: all 0.3s; }
+
+  /* ── SECTION BASE ── */
+  section {
+    position: relative; z-index: 2;
+    padding: 120px 0;
+  }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--cyan);
+    display: inline-block;
+  }
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--white);
+  }
+  .section-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 48px;
+  }
+
+  /* GLASS CARD */
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 36px;
+    backdrop-filter: blur(16px);
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  }
+  .glass-card:hover {
+    border-color: rgba(0,212,255,0.3);
+    background: rgba(255,255,255,0.09);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(0,212,255,0.05);
+  }
+
+  /* ══════════════════════════════════
+     SECTION 1 – HERO
+  ══════════════════════════════════ */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 140px 40px 80px;
+  }
+  .hero-text { position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    animation: fadeUp 0.9s 0.15s ease both;
+  }
+  .hero-title .accent {
+    background: linear-gradient(135deg, var(--gold), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: var(--text-dim);
+    max-width: 480px;
+    margin-bottom: 40px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold-soft);
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+    margin-bottom: 40px;
+    animation: fadeUp 1.1s 0.45s ease both;
+    opacity: 0.85;
+  }
+  .hero-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--cyan), #0099cc);
+    color: var(--midnight);
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    animation: fadeUp 1.2s 0.6s ease both;
+    box-shadow: 0 8px 30px rgba(0,212,255,0.3);
+  }
+  .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,212,255,0.5); }
+  .hero-btn svg { transition: transform 0.3s; }
+  .hero-btn:hover svg { transform: translateX(4px); }
+
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; animation: fadeUp 1s 0.2s ease both; }
+  .profile-frame {
+    position: relative;
+    width: 320px; height: 380px;
+  }
+  .profile-img-wrap {
+    width: 260px; height: 300px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--purple-mid), #1a3a5c);
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+  }
+  .profile-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; color: var(--text-dim);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .profile-placeholder svg { opacity: 0.4; }
+
+  /* Tag halaman profil */
+  .profile-tag {
+    position: absolute;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 10px 16px;
+    backdrop-filter: blur(12px);
+    font-size: 0.72rem;
+    font-weight: 500;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .profile-tag.t1 { top: 10px; right: -20px; color: var(--cyan); animation: float 4s ease-in-out infinite; }
+  .profile-tag.t2 { bottom: 20px; left: -20px; color: var(--gold); animation: float 4s 1.5s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    animation: spin linear infinite;
+  }
+  .ring1 { width: 340px; height: 340px; top: 50%; left: 50%; transform: translate(-50%,-50%); border-color: rgba(0,212,255,0.12); animation-duration: 25s; }
+  .ring2 { width: 420px; height: 420px; top: 50%; left: 50%; transform: translate(-50%,-50%); border-color: rgba(245,200,66,0.07); animation-duration: 40s; animation-direction: reverse; }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  .scroll-indicator {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--text-dim); font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; z-index: 10;
+    animation: fadeUp 1.5s 1.2s ease both;
+  }
+  .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--cyan), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  /* ══════════════════════════════════
+     SECTION 2 – PROFIL
+  ══════════════════════════════════ */
+  #profil .profil-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .profil-card-left {
+    position: sticky; top: 120px;
+  }
+  .profil-avatar-large {
+    width: 200px; height: 230px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--purple-mid), #1a3a5c);
+    margin: 0 auto 24px;
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-dim); font-size: 0.75rem;
+    flex-direction: column; gap: 10px;
+    text-align: center; padding: 20px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    position: relative; overflow: hidden;
+  }
+  .profil-avatar-large::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(to top, rgba(0,212,255,0.15), transparent);
+  }
+  .profil-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .profil-prodi {
+    font-size: 0.75rem;
+    color: var(--cyan);
+    text-align: center;
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+  }
+  .profil-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .badge {
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 0.68rem;
+    color: var(--cyan);
+    letter-spacing: 0.06em;
+  }
+  .profil-narasi {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(240,244,255,0.8);
+    margin-bottom: 32px;
+  }
+  .profil-stats {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+    margin-top: 32px;
+  }
+  .stat-box {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px; padding: 20px; text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-lbl { font-size: 0.7rem; color: var(--text-dim); margin-top: 4px; }
+
+  /* ══════════════════════════════════
+     SECTION 3 – REFLEKSI
+  ══════════════════════════════════ */
+  #refleksi .refleksi-intro {
+    max-width: 720px;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(240,244,255,0.8);
+    margin-bottom: 60px;
+  }
+  .refleksi-points {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px; margin-bottom: 80px;
+  }
+  .r-point {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px; padding: 24px;
+    font-size: 0.88rem; line-height: 1.7;
+    color: rgba(240,244,255,0.8);
+    display: flex; gap: 14px; align-items: flex-start;
+    transition: all 0.3s;
+  }
+  .r-point:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-3px); }
+  .r-point .icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--cyan), var(--purple-mid), transparent);
+  }
+  .tl-item {
+    position: relative; margin-bottom: 48px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .tl-dot {
+    position: absolute; left: -47px; top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--midnight);
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 16px rgba(0,212,255,0.5);
+    transition: all 0.3s;
+  }
+  .tl-item:hover .tl-dot { background: var(--cyan); transform: scale(1.3); }
+  .tl-num {
+    font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--cyan); margin-bottom: 6px;
+  }
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .tl-body {
+    font-size: 0.93rem; line-height: 1.8;
+    color: rgba(240,244,255,0.75);
+    max-width: 600px;
+  }
+  .tl-tag {
+    display: inline-block; margin-top: 12px;
+    background: rgba(245,200,66,0.1);
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 0.67rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  /* ══════════════════════════════════
+     SECTION 4 – PENGALAMAN
+  ══════════════════════════════════ */
+  #pengalaman .exp-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 32px; margin-bottom: 60px;
+  }
+  .exp-col h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .exp-col h3 .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-red { background: #ff6b6b; }
+  .dot-green { background: #51cf66; }
+
+  .exp-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .exp-list li {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px; padding: 16px 20px;
+    font-size: 0.88rem; line-height: 1.6;
+    color: rgba(240,244,255,0.8);
+    display: flex; align-items: flex-start; gap: 12px;
+    transition: all 0.3s;
+  }
+  .exp-list li:hover { border-color: rgba(255,255,255,0.2); transform: translateX(4px); }
+  .exp-list li::before { content: ''; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; margin-top: 7px; }
+  .list-challenge li::before { background: #ff6b6b; box-shadow: 0 0 8px rgba(255,107,107,0.5); }
+  .list-solution li::before { background: #51cf66; box-shadow: 0 0 8px rgba(81,207,102,0.5); }
+
+  /* BEFORE-AFTER */
+  .before-after {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 24px; align-items: center;
+    margin-top: 32px;
+  }
+  .ba-card {
+    border-radius: 16px; padding: 24px;
+    position: relative;
+  }
+  .ba-before {
+    background: rgba(255,107,107,0.08);
+    border: 1px solid rgba(255,107,107,0.2);
+  }
+  .ba-after {
+    background: rgba(81,207,102,0.08);
+    border: 1px solid rgba(81,207,102,0.2);
+  }
+  .ba-label {
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .ba-before .ba-label { color: #ff6b6b; }
+  .ba-after .ba-label { color: #51cf66; }
+  .ba-text { font-size: 0.88rem; line-height: 1.7; color: rgba(240,244,255,0.8); }
+  .ba-arrow {
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--gold));
+    color: var(--midnight);
+    font-size: 1.2rem;
+    font-weight: bold; flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(0,212,255,0.3);
+  }
+
+  /* ══════════════════════════════════
+     SECTION 5 – UMPAN BALIK
+  ══════════════════════════════════ */
+  #umpanbalik .dashboard {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  }
+  .fb-panel {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px; padding: 32px;
+    backdrop-filter: blur(16px);
+  }
+  .fb-panel-title {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 24px;
+    color: var(--gold);
+  }
+  .fb-panel-title::before {
+    content: '';
+    width: 20px; height: 2px; background: var(--gold);
+  }
+  .fb-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 16px; padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .fb-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .fb-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(245,200,66,0.15);
+    border: 1px solid rgba(245,200,66,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; color: var(--gold); flex-shrink: 0;
+    font-weight: 600;
+  }
+  .fb-text { font-size: 0.88rem; line-height: 1.6; color: rgba(240,244,255,0.8); }
+  .fb-panel.dpl .fb-num {
+    background: rgba(0,212,255,0.12);
+    border-color: rgba(0,212,255,0.3);
+    color: var(--cyan);
+  }
+  .fb-panel.dpl .fb-panel-title { color: var(--cyan); }
+  .fb-panel.dpl .fb-panel-title::before { background: var(--cyan); }
+
+  /* ══════════════════════════════════
+     SECTION 6 – FILOSOFI
+  ══════════════════════════════════ */
+  #filosofi { background: linear-gradient(180deg, transparent, rgba(45,27,105,0.15), transparent); }
+
+  .filosofi-quote {
+    text-align: center; max-width: 800px; margin: 0 auto 80px;
+    padding: 60px 40px;
+    position: relative;
+  }
+  .filosofi-quote::before, .filosofi-quote::after {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem; line-height: 0.8;
+    position: absolute; color: rgba(0,212,255,0.1);
+  }
+  .filosofi-quote::before { top: 20px; left: 0; }
+  .filosofi-quote::after { content: '"'; bottom: -10px; right: 0; }
+  .filosofi-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--gold-soft);
+    margin-bottom: 20px;
+  }
+  .filosofi-src { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); }
+
+  .filosofi-paras {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .filo-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px; padding: 32px;
+    position: relative; overflow: hidden;
+    transition: all 0.35s;
+  }
+  .filo-card:hover { transform: translateY(-6px); border-color: rgba(245,200,66,0.25); }
+  .filo-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+  }
+  .filo-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 800;
+    color: rgba(245,200,66,0.12);
+    line-height: 1; margin-bottom: 16px;
+  }
+  .filo-text { font-size: 0.93rem; line-height: 1.85; color: rgba(240,244,255,0.78); }
+
+  /* ══════════════════════════════════
+     SECTION 7 – NILAI
+  ══════════════════════════════════ */
+  #nilai .nilai-container {
+    display: flex; gap: 60px; align-items: center;
+  }
+  .orbit-visual {
+    flex-shrink: 0; width: 380px; height: 380px;
+    position: relative;
+  }
+  .orbit-center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-mid), #1a3a5c);
+    border: 2px solid rgba(0,212,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 0.62rem;
+    font-weight: 600; letter-spacing: 0.05em;
+    color: var(--cyan);
+    box-shadow: 0 0 40px rgba(0,212,255,0.2);
+    z-index: 3;
+  }
+  .orbit-ring {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    border: 1px dashed;
+    animation: spin linear infinite;
+  }
+  .or1 { width: 170px; height: 170px; border-color: rgba(0,212,255,0.2); animation-duration: 20s; }
+  .or2 { width: 280px; height: 280px; border-color: rgba(245,200,66,0.15); animation-duration: 35s; animation-direction: reverse; }
+  .or3 { width: 370px; height: 370px; border-color: rgba(120,80,180,0.15); animation-duration: 50s; }
+
+  .orbit-item {
+    position: absolute; transform: translate(-50%,-50%);
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.55rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    text-align: center; cursor: default;
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+  }
+  .orbit-item:hover { transform: translate(-50%,-50%) scale(1.15); border-color: rgba(0,212,255,0.4); }
+  .orbit-item .oi-icon { font-size: 1.1rem; margin-bottom: 2px; }
+
+  .nilai-right { flex: 1; }
+  .nilai-chars {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;
+  }
+  .char-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px; padding: 20px;
+    transition: all 0.3s;
+  }
+  .char-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-3px); }
+  .char-icon { font-size: 1.5rem; margin-bottom: 8px; }
+  .char-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+  .char-desc { font-size: 0.78rem; color: var(--text-dim); line-height: 1.5; }
+
+  .prinsip-list { display: flex; flex-direction: column; gap: 10px; }
+  .prinsip-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    font-size: 0.88rem; transition: all 0.3s;
+  }
+  .prinsip-item:hover { border-color: rgba(245,200,66,0.3); padding-left: 22px; }
+  .prinsip-item::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(245,200,66,0.6);
+  }
+
+  /* ══════════════════════════════════
+     SECTION 8 – RENCANA
+  ══════════════════════════════════ */
+  #rencana .roadmap {
+    position: relative;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 0; margin-top: 60px;
+  }
+  .roadmap::before {
+    content: '';
+    position: absolute; top: 50px; left: 10%; right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple-mid), var(--gold));
+  }
+  .rm-item {
+    position: relative; text-align: center; padding: 0 10px;
+  }
+  .rm-year {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-mid), #1a3a5c);
+    border: 2px solid;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem; font-weight: 700;
+    margin: 20px auto 20px;
+    position: relative; z-index: 2;
+    transition: all 0.3s;
+  }
+  .rm-item:hover .rm-year { transform: scale(1.1); box-shadow: 0 0 24px rgba(0,212,255,0.4); }
+  .rm-item:nth-child(1) .rm-year { border-color: var(--cyan); color: var(--cyan); }
+  .rm-item:nth-child(2) .rm-year { border-color: #9b5de5; color: #9b5de5; }
+  .rm-item:nth-child(3) .rm-year { border-color: var(--gold); color: var(--gold); }
+  .rm-item:nth-child(4) .rm-year { border-color: #51cf66; color: #51cf66; }
+  .rm-item:nth-child(5) .rm-year { border-color: #f783ac; color: #f783ac; }
+
+  .rm-title { font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; }
+  .rm-desc { font-size: 0.72rem; color: var(--text-dim); line-height: 1.6; }
+
+  /* ══════════════════════════════════
+     SECTION 9 – PENUTUP
+  ══════════════════════════════════ */
+  #penutup {
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(45,27,105,0.3) 0%, transparent 70%);
+  }
+  .penutup-inner { max-width: 760px; margin: 0 auto; }
+  .penutup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.25;
+    margin-bottom: 32px;
+  }
+  .penutup-body {
+    font-size: 1rem; line-height: 1.95;
+    color: rgba(240,244,255,0.75);
+    margin-bottom: 48px;
+  }
+  .penutup-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-style: italic;
+    color: var(--gold-soft);
+    padding: 32px 48px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    margin-bottom: 48px;
+    backdrop-filter: blur(12px);
+    position: relative;
+  }
+  .penutup-quote::before { content: '"'; position: absolute; top: 10px; left: 20px; font-size: 4rem; color: rgba(245,200,66,0.15); line-height: 1; }
+
+  .terimakasih {
+    font-size: 0.9rem; color: var(--text-dim); margin-bottom: 40px; line-height: 1.7;
+  }
+
+  .kontak {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+  .kontak-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 24px; border-radius: 100px;
+    font-size: 0.82rem; font-weight: 500;
+    text-decoration: none; transition: all 0.3s;
+  }
+  .kontak-ig {
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white; box-shadow: 0 8px 24px rgba(220,39,67,0.3);
+  }
+  .kontak-email {
+    background: rgba(0,212,255,0.12);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--cyan);
+  }
+  .kontak-btn:hover { transform: translateY(-3px); }
+
+  footer {
+    text-align: center; padding: 32px;
+    border-top: 1px solid var(--glass-border);
+    font-size: 0.72rem; color: var(--text-dim);
+    position: relative; z-index: 2;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 48px; padding: 120px 24px 60px; }
+    .hero-subtitle { margin: 0 auto 32px; }
+    .hero-quote { text-align: left; }
+    .hero-btn { margin: 0 auto; }
+    .hero-visual { order: -1; }
+    .profile-frame { width: 280px; height: 320px; }
+    #profil .profil-grid { grid-template-columns: 1fr; }
+    .profil-card-left { position: static; }
+    .refleksi-points { grid-template-columns: 1fr 1fr; }
+    #pengalaman .exp-grid { grid-template-columns: 1fr; }
+    .before-after { grid-template-columns: 1fr; }
+    .ba-arrow { margin: 0 auto; }
+    #umpanbalik .dashboard { grid-template-columns: 1fr; }
+    .filosofi-paras { grid-template-columns: 1fr; }
+    #nilai .nilai-container { flex-direction: column; }
+    .orbit-visual { width: 300px; height: 300px; }
+    .roadmap { grid-template-columns: 1fr; }
+    .roadmap::before { display: none; }
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; gap: 4px; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,14,26,0.97); padding: 16px 20px; border-bottom: 1px solid var(--glass-border); }
+    .hamburger { display: flex; }
+    section { padding: 80px 0; }
+    .container { padding: 0 24px; }
+    .hero-inner { padding: 120px 24px 60px; }
+  }
+  @media (max-width: 600px) {
+    .refleksi-points { grid-template-columns: 1fr; }
+    .nilai-chars { grid-template-columns: 1fr; }
+    .profil-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="aurora-bg"></div>
+<div class="stars" id="stars"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">E·Portfolio PPG</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#hero">Beranda</a>
+    <a href="#profil">Profil</a>
+    <a href="#refleksi">Refleksi</a>
+    <a href="#pengalaman">Pengalaman</a>
+    <a href="#umpanbalik">Umpan Balik</a>
+    <a href="#filosofi">Filosofi</a>
+    <a href="#nilai">Nilai</a>
+    <a href="#rencana">Rencana</a>
+    <a href="#penutup">Penutup</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        E-Portfolio PPG · PPL Terbimbing
+      </div>
+      <h1 class="hero-title">
+        Menemukan <span class="accent">Makna</span><br>Menjadi Guru
+      </h1>
+      <p class="hero-subtitle">
+        E-Portfolio Refleksi Akhir PPL Terbimbing sebagai perjalanan pembentukan guru yang reflektif, humanis, dan profesional.
+      </p>
+      <blockquote class="hero-quote">
+        "Mendidik bukan sekadar mengajar, melainkan menyalakan cahaya dalam diri setiap peserta didik."
+      </blockquote>
+      <a href="#refleksi" class="hero-btn">
+        Jelajahi Refleksi
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="profile-frame">
+        <div class="hero-ring ring1"></div>
+        <div class="hero-ring ring2"></div>
+        <div class="profile-img-wrap">
+          <div class="profile-placeholder">
+            <img src="D:\porto uas\1.a.png" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span>Foto Profil</span>
+          </div>
+        </div>
+        <div class="profile-tag t1">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+          Calon Guru Profesional
+        </div>
+        <div class="profile-tag t2">
+          📚 PGSD · UPGRIS · 2026
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ══════════ PROFIL ══════════ -->
+<section id="profil">
+  <div class="container">
+    <div class="section-label">Tentang Saya</div>
+    <h2 class="section-title">Profil Mahasiswa</h2>
+    <div class="section-line"></div>
+    <div class="profil-grid">
+      <div class="profil-card-left reveal">
+        <div class="profil-avatar-large">
+          <img src="D:\porto uas\1.a.png" alt="Foto" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(240,244,255,0.3)" stroke-width="1">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span style="font-size:0.65rem; opacity:.5;">Foto Profil</span>
+        </div>
+        <h3 class="profil-name">Dian Santosa<br>Antaka Wibawa</h3>
+        <p class="profil-prodi">PGSD · Universitas PGRI Semarang</p>
+        <div class="profil-badges">
+          <span class="badge">PPG Prajabatan</span>
+          <span class="badge">Calon Guru SD</span>
+          <span class="badge">Semarang</span>
+        </div>
+      </div>
+      <div class="profil-right reveal reveal-delay-1">
+        <p class="profil-narasi">
+          Perjalanan menjadi guru berawal dari keyakinan bahwa pendidikan merupakan sarana membangun masa depan yang lebih baik melalui pembelajaran yang bermakna dan berpusat pada peserta didik.
+        </p>
+        <p class="profil-narasi">
+          Sebagai mahasiswa PPG Prajabatan Program Studi PGSD di Universitas PGRI Semarang, saya menjalani PPL Terbimbing sebagai ruang nyata untuk menerapkan, merefleksikan, dan mengembangkan seluruh kompetensi yang telah dibangun selama perkuliahan. Setiap kelas, setiap pertemuan, dan setiap interaksi dengan peserta didik menjadi guru terbaik bagi saya dalam memahami makna sejati profesi guru.
+        </p>
+        <p class="profil-narasi">
+          Saya percaya bahwa guru yang baik bukan hanya yang paling tahu, tetapi yang paling mau belajar, reflektif terhadap praktiknya, dan berkomitmen untuk terus tumbuh demi kebaikan peserta didik.
+        </p>
+        <div class="profil-stats">
+          <div class="stat-box">
+            <div class="stat-num">3</div>
+            <div class="stat-lbl">Siklus Refleksi</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">6+</div>
+            <div class="stat-lbl">Kompetensi</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">∞</div>
+            <div class="stat-lbl">Komitmen Belajar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REFLEKSI ══════════ -->
+<section id="refleksi">
+  <div class="container">
+    <div class="section-label">Siklus Pembelajaran</div>
+    <h2 class="section-title">Refleksi Akhir PPL</h2>
+    <div class="section-line"></div>
+    <p class="refleksi-intro reveal">
+      Selama menjalani PPL Terbimbing, saya berkesempatan mendalami praktik pendidikan secara nyata dan penuh konteks. Setiap hari menjadi ruang belajar yang kaya — tentang peserta didik, tentang pembelajaran, dan terutama tentang diri saya sebagai calon guru.
+    </p>
+
+    <div class="refleksi-points reveal">
+      <div class="r-point"><span class="icon">🔍</span>Memahami karakteristik dan keberagaman peserta didik secara mendalam</div>
+      <div class="r-point"><span class="icon">📋</span>Menyusun perangkat pembelajaran yang kontekstual dan sesuai kurikulum</div>
+      <div class="r-point"><span class="icon">🎨</span>Mengembangkan media pembelajaran yang inovatif dan interaktif</div>
+      <div class="r-point"><span class="icon">📊</span>Melaksanakan asesmen formatif dan sumatif secara komprehensif</div>
+      <div class="r-point"><span class="icon">🔄</span>Melakukan refleksi berkelanjutan berbasis data dan pengamatan kelas</div>
+      <div class="r-point"><span class="icon">🚀</span>Mengembangkan kompetensi pedagogik dan profesional secara konsisten</div>
+    </div>
+
+    <h3 class="section-label reveal">Timeline Reflektif</h3>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-num">Siklus 01</p>
+        <h4 class="tl-title">Penggunaan Media Pembelajaran Langsung</h4>
+        <p class="tl-body">
+          Siklus pertama berfokus pada penggunaan media pembelajaran yang dapat digunakan langsung oleh peserta didik. Saya menyadari bahwa peserta didik lebih terlibat aktif ketika mereka dapat memegang, mencoba, dan berinteraksi langsung dengan media — bukan sekadar melihat dan mendengar. Ini menjadi fondasi dalam perubahan pendekatan pembelajaran saya.
+        </p>
+        <span class="tl-tag">Media Konkret · Keterlibatan Aktif</span>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-num">Siklus 02</p>
+        <h4 class="tl-title">Pengondisian Kelas dan Partisipasi Aktif</h4>
+        <p class="tl-body">
+          Siklus kedua berpusat pada pengondisian kelas yang kondusif dan peningkatan partisipasi aktif seluruh peserta didik. Saya belajar bahwa lingkungan belajar yang aman dan menyenangkan adalah prasyarat untuk pembelajaran yang bermakna. Strategi bertanya, pembagian kelompok heterogen, dan penguatan positif menjadi kunci peningkatan di siklus ini.
+        </p>
+        <span class="tl-tag">Manajemen Kelas · Partisipasi</span>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-num">Siklus 03</p>
+        <h4 class="tl-title">Profesionalisme, Manajemen Waktu & Pembelajaran Interaktif</h4>
+        <p class="tl-body">
+          Siklus ketiga merupakan puncak refleksi: peningkatan profesionalisme mengajar, manajemen waktu yang lebih terencana, dan pengembangan pembelajaran yang benar-benar interaktif. Saya mulai mengintegrasikan teknologi, diferensiasi pembelajaran, dan refleksi pasca-pembelajaran sebagai rutinitas profesional yang konsisten.
+        </p>
+        <span class="tl-tag">Profesionalisme · Interaktif · Teknologi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PENGALAMAN ══════════ -->
+<section id="pengalaman">
+  <div class="container">
+    <div class="section-label">Perjalanan Nyata</div>
+    <h2 class="section-title">Pengalaman dan Tantangan</h2>
+    <div class="section-line"></div>
+    <div class="exp-grid reveal">
+      <div class="exp-col">
+        <h3><span class="dot dot-red"></span>Tantangan yang Dihadapi</h3>
+        <ul class="exp-list list-challenge">
+          <li>Mengelola kelas yang heterogen dengan beragam karakteristik, kebutuhan, dan gaya belajar peserta didik</li>
+          <li>Mengaktifkan seluruh peserta didik secara merata agar tidak ada yang tertinggal atau tidak terlibat</li>
+          <li>Mengatur alokasi waktu pembelajaran agar semua tahapan terlaksana secara optimal</li>
+          <li>Menyesuaikan strategi pembelajaran dengan kebutuhan dan kondisi peserta didik yang dinamis</li>
+        </ul>
+      </div>
+      <div class="exp-col">
+        <h3><span class="dot dot-green"></span>Solusi yang Diterapkan</h3>
+        <ul class="exp-list list-solution">
+          <li>Menggunakan media yang lebih konkret, nyata, dan dapat dimanipulasi langsung oleh peserta didik</li>
+          <li>Memperjelas instruksi pembelajaran dengan bahasa sederhana, contoh nyata, dan scaffolding bertahap</li>
+          <li>Melakukan diferensiasi pembelajaran yang menyesuaikan konten, proses, dan produk dengan profil belajar</li>
+          <li>Melaksanakan refleksi dan tindak lanjut setelah setiap siklus untuk perbaikan yang berkelanjutan</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:24px;" class="reveal">Visualisasi Perbaikan</h3>
+    <div class="before-after reveal">
+      <div class="ba-card ba-before">
+        <p class="ba-label">Sebelum</p>
+        <p class="ba-text">Pembelajaran berlangsung satu arah — guru aktif, peserta didik pasif. Media terbatas pada buku teks. Instruksi kurang jelas, waktu tidak terkelola, dan tidak semua peserta didik terlibat.</p>
+      </div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-card ba-after">
+        <p class="ba-label">Sesudah</p>
+        <p class="ba-text">Pembelajaran interaktif dan berpusat pada peserta didik. Media beragam dan konkret. Instruksi jelas dengan scaffolding. Waktu terencana. Diferensiasi diterapkan secara konsisten di setiap siklus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ UMPAN BALIK ══════════ -->
+<section id="umpanbalik">
+  <div class="container">
+    <div class="section-label">Masukan Profesional</div>
+    <h2 class="section-title">Umpan Balik dan Perbaikan</h2>
+    <div class="section-line"></div>
+    <div class="dashboard reveal">
+      <div class="fb-panel">
+        <p class="fb-panel-title">Masukan Guru Pamong</p>
+        <div class="fb-item"><div class="fb-num">1</div><p class="fb-text">Penggunaan media pembelajaran perlu lebih variatif agar peserta didik lebih tertarik dan terlibat aktif dalam setiap sesi pembelajaran.</p></div>
+        <div class="fb-item"><div class="fb-num">2</div><p class="fb-text">Instruksi pembelajaran hendaknya lebih jelas dan terstruktur sehingga seluruh peserta didik memahami tugas dan ekspektasi yang diharapkan.</p></div>
+        <div class="fb-item"><div class="fb-num">3</div><p class="fb-text">Penguatan pengelolaan kelas diperlukan agar dinamika kelas lebih kondusif dan waktu belajar dimanfaatkan secara optimal.</p></div>
+        <div class="fb-item"><div class="fb-num">4</div><p class="fb-text">Optimalisasi asesmen formatif untuk memantau perkembangan belajar peserta didik secara lebih berkelanjutan dan terarah.</p></div>
+      </div>
+      <div class="fb-panel dpl">
+        <p class="fb-panel-title">Masukan DPL (Dosen Pembimbing)</p>
+        <div class="fb-item"><div class="fb-num">1</div><p class="fb-text">Memperkuat refleksi pembelajaran secara sistematis — dengan pertanyaan kritis yang menelaah proses, dampak, dan rencana tindak lanjut.</p></div>
+        <div class="fb-item"><div class="fb-num">2</div><p class="fb-text">Mengembangkan pendekatan pembelajaran yang benar-benar berpusat pada peserta didik, menempatkan guru sebagai fasilitator aktif.</p></div>
+        <div class="fb-item"><div class="fb-num">3</div><p class="fb-text">Memaksimalkan penggunaan teknologi pendidikan sebagai alat untuk memperkaya pengalaman belajar dan meningkatkan efektivitas pembelajaran.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FILOSOFI ══════════ -->
+<section id="filosofi">
+  <div class="container">
+    <div class="section-label">Landasan Pemikiran</div>
+    <h2 class="section-title">Filosofi Mengajar</h2>
+    <div class="section-line"></div>
+    <div class="filosofi-quote reveal">
+      <p class="filosofi-main">
+        "Ing Ngarso Sung Tulodo, Ing Madya Mangun Karso, Tut Wuri Handayani."
+      </p>
+      <p class="filosofi-src">— Ki Hadjar Dewantara</p>
+    </div>
+    <div class="filosofi-paras reveal">
+      <div class="filo-card">
+        <div class="filo-num">01</div>
+        <p class="filo-text">
+          Pendidikan adalah proses menuntun segala kekuatan kodrat yang ada pada anak agar mereka mencapai keselamatan dan kebahagiaan setinggi-tingginya baik sebagai individu maupun anggota masyarakat. Bukan sekadar transfer pengetahuan, melainkan pemberdayaan seluruh potensi manusia.
+        </p>
+      </div>
+      <div class="filo-card">
+        <div class="filo-num">02</div>
+        <p class="filo-text">
+          Guru berperan sebagai pamong yang membimbing, memfasilitasi, dan menciptakan lingkungan belajar yang aman, bermakna, serta mendorong peserta didik berkembang sesuai potensinya. Guru hadir bukan untuk menyamakan, melainkan untuk memuliakan keunikan setiap anak.
+        </p>
+      </div>
+      <div class="filo-card">
+        <div class="filo-num">03</div>
+        <p class="filo-text">
+          Praktik pembelajaran harus berpusat pada peserta didik, menghargai keberagaman, membangun karakter, dan menumbuhkan kemandirian belajar. Setiap keputusan pedagogis didasarkan pada kepentingan terbaik dan perkembangan optimal peserta didik.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ NILAI ══════════ -->
+<section id="nilai">
+  <div class="container">
+    <div class="section-label">Identitas Profesional</div>
+    <h2 class="section-title">Nilai dan Prinsip Guru Profesional</h2>
+    <div class="section-line"></div>
+    <div class="nilai-container reveal">
+      <div class="orbit-visual">
+        <div class="orbit-ring or1"></div>
+        <div class="orbit-ring or2"></div>
+        <div class="orbit-ring or3"></div>
+        <div class="orbit-center">Guru<br>Profesional</div>
+        <!-- orbit items -->
+        <div class="orbit-item" style="top:12%;left:50%;">
+          <span class="oi-icon">🔍</span><span>Reflektif</span>
+        </div>
+        <div class="orbit-item" style="top:50%;left:88%;">
+          <span class="oi-icon">✨</span><span>Kreatif</span>
+        </div>
+        <div class="orbit-item" style="top:88%;left:72%;">
+          <span class="oi-icon">🔄</span><span>Adaptif</span>
+        </div>
+        <div class="orbit-item" style="top:88%;left:28%;">
+          <span class="oi-icon">💛</span><span>Humanis</span>
+        </div>
+        <div class="orbit-item" style="top:50%;left:12%;">
+          <span class="oi-icon">🌱</span><span>Inklusif</span>
+        </div>
+      </div>
+      <div class="nilai-right">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:20px; color:var(--gold);">Karakter yang Dibangun</h3>
+        <div class="nilai-chars" style="margin-bottom:32px;">
+          <div class="char-card">
+            <div class="char-icon">🔍</div>
+            <div class="char-name">Reflektif</div>
+            <div class="char-desc">Selalu mengevaluasi praktik pembelajaran untuk perbaikan yang berkelanjutan</div>
+          </div>
+          <div class="char-card">
+            <div class="char-icon">✨</div>
+            <div class="char-name">Kreatif</div>
+            <div class="char-desc">Mengembangkan pendekatan dan media pembelajaran yang inovatif dan kontekstual</div>
+          </div>
+          <div class="char-card">
+            <div class="char-icon">🔄</div>
+            <div class="char-name">Adaptif</div>
+            <div class="char-desc">Menyesuaikan strategi mengajar dengan kebutuhan dan kondisi peserta didik</div>
+          </div>
+          <div class="char-card">
+            <div class="char-icon">💛</div>
+            <div class="char-name">Humanis</div>
+            <div class="char-desc">Menempatkan peserta didik sebagai manusia seutuhnya dengan segala potensinya</div>
+          </div>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:16px; color:var(--cyan);">Prinsip Mengajar</h3>
+        <div class="prinsip-list">
+          <div class="prinsip-item">Berpusat pada peserta didik sebagai subjek pembelajaran aktif</div>
+          <div class="prinsip-item">Pembelajaran bermakna yang terhubung dengan kehidupan nyata</div>
+          <div class="prinsip-item">Inklusif: menghargai dan merayakan keberagaman peserta didik</div>
+          <div class="prinsip-item">Kolaboratif antara guru, peserta didik, dan komunitas belajar</div>
+          <div class="prinsip-item">Berkelanjutan melalui siklus refleksi, evaluasi, dan perbaikan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ RENCANA ══════════ -->
+<section id="rencana">
+  <div class="container">
+    <div class="section-label">Visi ke Depan</div>
+    <h2 class="section-title">Rencana Pengembangan Diri</h2>
+    <div class="section-line"></div>
+    <p class="reveal" style="color:var(--text-dim); font-size:1rem; line-height:1.8; max-width:640px; margin-bottom:0;">
+      Perjalanan menjadi guru profesional tidak berakhir di PPL. Berikut adalah roadmap pengembangan diri saya sebagai guru yang terus bertumbuh dalam 5 tahun ke depan.
+    </p>
+    <div class="roadmap reveal">
+      <div class="rm-item">
+        <div class="rm-year">2024</div>
+        <p class="rm-title">Fondasi</p>
+        <p class="rm-desc">Menguasai pengelolaan kelas yang efektif dan membangun hubungan positif dengan peserta didik</p>
+      </div>
+      <div class="rm-item">
+        <div class="rm-year">2025</div>
+        <p class="rm-title">Kreasi</p>
+        <p class="rm-desc">Mengembangkan media dan bahan ajar inovatif yang kontekstual dan berbasis teknologi pendidikan</p>
+      </div>
+      <div class="rm-item">
+        <div class="rm-year">2026</div>
+        <p class="rm-title">Asesmen</p>
+        <p class="rm-desc">Memperkuat sistem asesmen yang komprehensif dan berorientasi pada perkembangan peserta didik</p>
+      </div>
+      <div class="rm-item">
+        <div class="rm-year">2027</div>
+        <p class="rm-title">Integrasi</p>
+        <p class="rm-desc">Mengintegrasikan teknologi pendidikan secara bermakna ke dalam setiap aspek pembelajaran</p>
+      </div>
+      <div class="rm-item">
+        <div class="rm-year">2028</div>
+        <p class="rm-title">Lestari</p>
+        <p class="rm-desc">Membangun komunitas belajar profesional dan praktik refleksi berkelanjutan sebagai budaya mengajar</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PENUTUP ══════════ -->
+<section id="penutup">
+  <div class="container">
+    <div class="penutup-inner">
+      <div class="section-label" style="justify-content:center;">Penutup</div>
+      <h2 class="penutup-title reveal">
+        Seorang <span style="background:linear-gradient(135deg,var(--gold),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Learner</span><br>Seumur Hidup
+      </h2>
+      <p class="penutup-body reveal reveal-delay-1">
+        PPL Terbimbing menjadi proses penting dalam membentuk identitas sebagai calon guru profesional. Melalui observasi, asistensi, praktik mengajar, refleksi, dan tindak lanjut, terbentuk pemahaman yang mendalam bahwa guru adalah <em>pembelajar sepanjang hayat</em> yang terus berkembang demi memberikan layanan pendidikan terbaik bagi peserta didik. Setiap tantangan yang dihadapi, setiap umpan balik yang diterima, dan setiap momen di kelas adalah anugerah yang membentuk jiwa saya sebagai pendidik.
+      </p>
+      <div class="penutup-quote reveal reveal-delay-2">
+        "Guru yang baik mengajarkan ilmu,<br>guru yang hebat menginspirasi kehidupan."
+      </div>
+      <p class="terimakasih reveal reveal-delay-3">
+        Terima kasih kepada seluruh dosen, guru pamong, dan peserta didik yang telah menjadi bagian dari perjalanan luar biasa ini.<br>
+        Terima kasih kepada keluarga dan rekan-rekan PPG yang selalu hadir dalam suka dan duka.<br>
+        Terima kasih kepada semua yang telah mempercayai saya untuk berdiri di depan kelas.
+      </p>
+      <div class="kontak reveal">
+        <a href="https://instagram.com/" target="_blank" class="kontak-btn kontak-ig">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
+        <a href="mailto:dian@example.com" class="kontak-btn kontak-email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email Saya
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Dian Santosa Antaka Wibawa · E-Portfolio PPG Prajabatan · PGSD UPGRIS Semarang</p>
+  <p style="margin-top:8px; font-size:0.65rem; opacity:0.5;">Dibuat dengan ❤ sebagai refleksi perjalanan menjadi pendidik yang bermakna</p>
+</footer>
+
+<script>
+  // ── STARS ──
+  const starsEl = document.getElementById('stars');
+  for(let i=0; i<120; i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random()*2.5+0.5;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${Math.random()*5+2}s;--delay:${Math.random()*6}s;--op:${Math.random()*0.6+0.2}`;
+    starsEl.appendChild(s);
+  }
+
+  // ── CURSOR ──
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+  (function animCursor(){
+    rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animCursor);
+  })();
+  document.querySelectorAll('a,button,.glass-card,.fb-panel').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ ring.style.transform='translate(-50%,-50%) scale(1.8)'; ring.style.borderColor='rgba(0,212,255,0.7)'; });
+    el.addEventListener('mouseleave',()=>{ ring.style.transform='translate(-50%,-50%) scale(1)'; ring.style.borderColor='rgba(0,212,255,0.5)'; });
+  });
+
+  // ── NAV SCROLL ──
+  window.addEventListener('scroll',()=>{
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY>60);
+  });
+
+  // ── HAMBURGER ──
+  function toggleNav(){
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.getElementById('navLinks').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+  // ── REVEAL ──
+  const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+</script>
+</body>
+</html>
